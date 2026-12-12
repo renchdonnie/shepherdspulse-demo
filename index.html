@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dcf1fd">
+<title>ShepherdsPulse · Shelter management software</title>
+<meta name="description" content="Explore ShepherdsPulse for homeless shelters and rescue missions. Try a shift, follow a bed handoff and see the resident portal with fictional records.">
+<meta property="og:title" content="ShepherdsPulse · Shelter management software">
+<meta property="og:description" content="Try the staff workspace and resident portal with fictional records.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%231549e7' d='M2 18Q2 15 5 12L17 3Q21 0 25 3L37 12Q40 14.5 40 18V34Q40 40 34 40H8Q2 40 2 34Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' d='M7 24h7l4-9 6 16 4-10 2 3h5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("jakarta.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--sky:#dcf1fd;--blue:#1549e7;--deep:#0d2449;--body:#324967;--rule:#c5d8e6;--orange:#ff8039;--width:min(88%,1470px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:#fff;color:var(--deep);font:550 16px/1.5 "Plus Jakarta Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2,h3,.brand{font-weight:800;line-height:1.04;letter-spacing:-.055em}
+a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;background:none;padding:0;border:none;transition:color .2s,transform .24s,background .2s}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #c74704;outline-offset:4px}
+button{display:inline-flex;align-items:center;justify-content:center}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+[hidden]{display:none!important}
+.wrap{width:var(--width);margin:auto}
+.cover{background:var(--sky);position:relative;overflow-x:clip}
+.top{display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,1.65vw,30px) 0;position:relative;z-index:4;line-height:1.3;max-width:1340px}
+.brand{display:inline-flex;align-items:center;gap:.4em;font-size:clamp(21px,1.95vw,35px);letter-spacing:-.046em}
+.brand svg{width:1.52em;height:1.52em;color:var(--blue);stroke-width:0}
+nav{display:flex;align-items:center;gap:clamp(18px,2.5vw,44px);font-weight:670;font-size:clamp(14px,1.1vw,19px)}
+.source-link{display:flex;gap:.5em;align-items:center;font-weight:700;font-size:clamp(14px,1.1vw,18px);padding:.8em 1.35em;border-radius:40px;border:1.5px solid #0d244963}
+.source-link:hover{background:var(--deep);color:white}
+.menu-toggle,nav .source-link{display:none}
+.hero{width:min(81%,1180px);display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(8px,.7vw,14px) 0 clamp(20px,1.55vw,28px)}
+.intro{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+h1{font-size:clamp(51px,5.74vw,84px);letter-spacing:-.056em;word-spacing:.025em;line-height:1.04}
+h1 span{color:var(--blue);position:relative;white-space:nowrap}
+.accent{position:absolute;color:var(--orange);width:46%;height:.16em;right:-.01em;top:1.22em;stroke-width:0;overflow:visible}
+.desc{font-size:clamp(16px,1.35vw,21px);max-width:26em;line-height:1.52;letter-spacing:-.018em;color:var(--body);margin:1.72em 0 1.38em;text-wrap:balance}
+.cta{border-radius:100px;background:var(--blue);padding:1em 1.52em;color:white;font-size:clamp(16px,1.18vw,21px);font-weight:700;display:inline-flex;align-items:center;gap:1.45em;box-shadow:0 5px 10px #1743db12;line-height:1.4}
+.cta:hover{color:white;transform:translateY(-3px);background:#103cbe}
+.cta svg{transition:transform .2s}
+.cta:hover svg{transform:translateX(3px)}
+.model{position:relative;margin:0 4% 0 auto;width:86%;isolation:isolate;animation:settle .9s cubic-bezier(.2,.7,.2,1) both}
+.model img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;mask-image:linear-gradient(to bottom,transparent,#000 .3%,#000 97.7%,transparent),linear-gradient(to right,transparent,#000 .3%,#000 99.7%,transparent);mask-composite:intersect}
+.pin{display:grid;place-items:center;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(38px,2.9vw,48px);aspect-ratio:1;border-radius:50%;background:var(--blue);color:white;box-shadow:0 3px 10px #0f2f5340;border:3px solid white}
+.pin svg{width:56%;height:56%;stroke-width:2.6;transition:transform .3s}
+.pin::before{position:absolute;content:"";inset:-9px;border-radius:50%;border:7px solid #ffffff5c;z-index:-1;pointer-events:none;animation:pulse 3.5s ease infinite}
+.pin:nth-of-type(2)::before{animation-delay:.4s}
+.pin:nth-of-type(3)::before{animation-delay:.8s}
+.pin:hover,.pin:focus-visible{color:white;background:#1238c8;z-index:1}
+.pin:hover svg{transform:rotate(90deg)}
+.pin span{position:absolute;bottom:calc(100% + 14px);background:var(--deep);color:#fff;padding:.62em 1em;border-radius:10px;white-space:nowrap;font-weight:680;opacity:0;transform:translateY(6px);pointer-events:none;transition:transform .2s,opacity .2s;font-size:clamp(13px,1vw,18px)}
+.pin:hover span,.pin:focus-visible span{opacity:1;transform:none}
+.pin:nth-of-type(-n+2) span{bottom:auto;top:calc(100% + 12px)}
+h2{font-size:clamp(43px,4.7vw,82px);line-height:1.09;letter-spacing:-.047em}
+.content{padding-block:clamp(72px,8.4vw,144px)}
+.tour{background:linear-gradient(var(--sky) 48%,#fff 48%);padding-top:8px}
+.tour .wrap{max-width:1240px}
+.demo-bar,.view-switch,.demo-controls,.device-switch{display:flex;align-items:center;gap:5px}
+.demo-bar{justify-content:space-between;padding-bottom:17px}
+.demo-bar button{display:flex;gap:8px;min-height:44px;min-width:44px;font-size:15px;font-weight:730;border-radius:50px;letter-spacing:-.02em}
+.demo-bar button:hover{background:#ffffffd1}
+.demo-bar button svg{width:20px;height:20px}
+.view-switch,.device-switch{padding:4px;border-radius:40px;background:#ffffffa6}
+.view-switch button{padding:0 22px}
+.view-switch button[aria-pressed=true]{background:var(--deep);color:white}
+.device-switch{gap:2px}
+.device-switch button{border-radius:40px;min-height:38px}
+.device-switch button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #142f5a15;color:var(--blue)}
+.demo-controls{gap:12px}
+.demo-controls .restart{padding:0 14px}
+.demo-controls>button:last-child{border:1px solid #0d24494d}
+.live-window{height:clamp(570px,min(56vw,78svh),790px);padding:clamp(6px,.7vw,10px);border-radius:clamp(18px,2vw,32px);background:#ffffffa6;box-shadow:inset 0 0 0 1px white,0 26px 76px -23px #0e367737,0 5px 14px -5px #0d244913;margin:auto}
+.live-window.compact{width:min(410px,100%);background:var(--deep);border-radius:34px}
+.demo-surface{width:100%;height:100%;background:white;container:workspace / size;overflow:auto;scrollbar-width:thin;scrollbar-color:#bacbe3 transparent}
+.live-window .demo-surface{border-radius:clamp(13px,1.35vw,21px);box-shadow:0 0 0 1px #123a671a}
+.live-window.compact .demo-surface{border-radius:25px}
+body:has(.enlarged),body:has(.reset-dialog[open]){overflow:hidden}
+.playground.enlarged{position:fixed;inset:0;padding:10px clamp(8px,1.5vw,24px) 16px;background:var(--sky);z-index:10;display:flex;flex-direction:column}
+.enlarged .demo-bar{padding-bottom:10px}
+.enlarged .live-window{flex:1;min-height:0;margin:0 auto;width:100%;height:auto}
+.enlarged .compact{width:min(410px,100%)}
+.reset-dialog{background:white;color:var(--deep);padding:28px;border:0;border-radius:24px;max-width:min(92%,405px);box-shadow:0 15px 45px #0d24492b}
+.reset-dialog::backdrop{background:#0d244982}
+.reset-dialog h2{font-size:26px}
+.reset-dialog p{margin:14px 0 25px;color:var(--body)}
+.reset-dialog div{display:flex;align-items:center;justify-content:flex-end;gap:1.3em;font-weight:700;font-size:14px}
+.reset-dialog button:last-child{color:white;background:var(--blue);padding:12px 18px;border-radius:40px}
+.handoff{display:grid;grid-template-columns:47% 47%;gap:6%;align-items:center;max-width:1220px;border-bottom:1px solid var(--rule)}
+.handoff img{width:100%;height:auto;display:block}
+.handoff h2 span{color:var(--blue)}
+.handoff ol{list-style:none;padding:0;margin:clamp(28px,3vw,46px) 0 0}
+.handoff li{display:grid;grid-template-columns:5.2em 1fr;gap:2.2em;font-size:clamp(16px,1.3vw,20px);align-items:baseline}
+.handoff time{font-size:.86em;font-weight:750;line-height:1.56;color:var(--blue);text-align:right;font-variant-numeric:tabular-nums}
+.handoff li div{position:relative;padding-bottom:1.7em}
+.handoff li div::before,.handoff li:not(:last-child) div::after{content:"";position:absolute;top:.63em;left:-1.1em;transform:translateX(-50%);background:var(--rule);width:2px;height:100%}
+.handoff li div::before{width:.67em;height:.67em;border-radius:50%;top:.32em;background:var(--blue);box-shadow:0 0 0 .28em #e7f1ff;z-index:1}
+.handoff li:last-child div::before{background:var(--orange);box-shadow:0 0 0 .28em #ffebdd}
+.handoff h3{font-size:1.17em;letter-spacing:-.03em;line-height:1.22}
+.handoff p{color:var(--body);line-height:1.55;margin-top:.36em;max-width:24em;text-wrap:pretty}
+.handoff button{display:flex;align-items:center;gap:.65em;color:var(--blue);font-weight:750;min-height:44px}
+.handoff button svg{rotate:-45deg;transition:transform .2s}
+.handoff button:hover svg{transform:translateX(4px)}
+.feature p,details p,.teams p,.release p{max-width:40em;color:var(--body);line-height:1.6;font-size:clamp(16px,1.2vw,21px);letter-spacing:-.012em}
+.portal{display:grid;align-items:center;grid-template-columns:45% 48%;gap:7%;max-width:1220px}
+.portal h2{margin-bottom:.63em}
+.portal h2 span{color:var(--blue)}
+.feature{border-top:1px solid var(--rule);padding:1.32rem 0}
+.feature:last-of-type{border-bottom:1px solid var(--rule)}
+.feature button,summary{display:flex;justify-content:space-between;width:100%;gap:.7em;text-align:left;align-items:center;font-weight:740;font-size:clamp(19px,1.56vw,30px);letter-spacing:-.03em;cursor:pointer}
+.feature button[aria-expanded=true]{color:var(--blue);cursor:default}
+.feature button svg,summary svg{width:1em;transition:transform .25s}
+.feature button[aria-expanded=true] svg{visibility:hidden}
+details[open] summary svg{transform:rotate(45deg)}
+.feature p,details p,.teams p{margin-top:.64em}
+.phone-stage{display:grid;place-items:center;position:relative;isolation:isolate}
+.phone-stage:before{content:"";position:absolute;width:102%;aspect-ratio:1;border-radius:50%;background:#ffebd8;z-index:-1}
+.phone-stage>svg{pointer-events:none;color:var(--orange);position:absolute;width:12%;height:auto;top:2%;right:1%;stroke-width:6}
+.phone{position:relative;width:min(89%,393px);aspect-ratio:390/770;border:8px solid var(--deep);border-radius:34px;background:#f5f9ff;overflow:hidden;box-shadow:1px 2px 0 3px #4b6180,0 28px 44px -15px #1b2f4754}
+.phone .demo-surface{border-radius:25px}
+#open-portal{margin-top:2em;font-size:16px;gap:.8em}
+#open-portal svg{rotate:-45deg}
+.teams{background:var(--deep);color:white;overflow:hidden}
+.teams .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,2.7vw,45px);row-gap:clamp(36px,4vw,70px);max-width:1320px}
+.teams h2{grid-column:1/-1}
+.teams h3{font-size:clamp(21px,1.8vw,32px);line-height:1.18;letter-spacing:-.033em}
+.teams p{color:#d1e5fb;max-width:27em}
+.teams button{display:block;width:100%;text-align:left;color:white}
+.teams button span{font-size:16px}
+.teams button span{display:block;overflow:hidden;aspect-ratio:1.5;background:var(--sky);border-radius:22px;margin-bottom:1.6em;padding:8% 0 0 8%}
+.teams article:nth-of-type(2) span{background:#ffe0bd}
+.teams article:nth-of-type(3) span{background:#c2d2ff}
+.teams [data-preview]{pointer-events:none;position:relative}
+.teams .demo-surface{position:absolute;overflow:hidden;top:11%;left:8%;border-radius:16px;transform:scale(var(--scale,.55));transform-origin:0 0;width:1080px;height:760px;box-shadow:0 4px 28px #0d24491c}
+.teams button:hover{text-decoration:underline;text-underline-offset:.18em}
+.teams svg{width:.9em;height:.9em;transform:rotate(-45deg)}
+.faq .wrap,.release .wrap{display:grid;grid-template-columns:40% 60%;align-items:start}
+details{border-top:1px solid var(--rule);padding:1.65em 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{list-style:none;font-size:clamp(17px,1.42vw,25px)}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--blue)}
+details p{animation:rise .25s ease}
+.release,footer{background:var(--sky)}
+.release{padding-block:clamp(58px,6vw,105px)}
+.release h2{font-size:clamp(36px,4vw,72px);color:var(--blue)}
+.release p{font-size:clamp(17px,1.45vw,26px);margin:0;max-width:32em;color:var(--deep);text-wrap:pretty}
+footer .wrap{border-top:1px solid #b6cfdf;display:flex;justify-content:space-between;align-items:center;padding-block:clamp(30px,3.5vw,63px)}
+footer .last-link{display:flex;align-items:center;gap:.65em;font-weight:700}
+footer .last-link svg{rotate:-90deg}
+@supports(animation-timeline:view()){
+  .handoff img,.handoff li,.portal,.teams article,.faq .wrap{animation:rise ease both;animation-timeline:view();animation-range:entry 0% entry 34%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{transform:none;opacity:1}}
+@keyframes settle{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,85%,100%{transform:none;opacity:1}55%{transform:scale(1.23);opacity:.4}}
+@media(min-width:1101px) and (min-aspect-ratio:3/2){
+  .hero{padding-block:10px 18px}
+  .model{width:81%;margin-right:6%}
+  h1{font-size:min(5.5vw,80px)}
+}
+@media(max-width:1100px){
+  :root{--width:91%}
+  .hero{width:87%;grid-template-columns:54% 46%}
+  .model{width:95%;margin-right:0}
+  .teams h3{font-size:20px}
+  .teams p{font-size:15px}
+}
+@media(max-width:930px){
+  .top{padding:20px 0}
+  nav{gap:16px;font-size:13px}
+  .source-link{font-size:13px;padding:.8em 1em}
+  .hero{padding-block:3vw}
+  h1{font-size:6vw}
+  .desc{font-size:16px}
+  .cta{padding:.95em 1.4em}
+  .model{width:100%}
+  .handoff{grid-template-columns:41% 55%;gap:4%}
+  .portal{gap:4%;grid-template-columns:51% 45%}
+  .phone{width:93%}
+  .phone-stage>svg{top:-7%;right:-5%}
+  .teams h3{font-size:18px}
+  .teams button span{border-radius:16px;margin-bottom:1em}
+}
+@media(max-width:830px){
+  .top nav{gap:11px}
+  .brand{font-size:19px}
+  .top>.source-link{padding:.8em}
+}
+@media(max-width:760px){
+  :root{--width:89%}
+  .top{padding-block:15px}
+  .brand{font-size:21px}
+  .menu-toggle{display:flex;width:42px;height:42px;border-radius:50%;border:1px solid #0d244940}
+  .menu-toggle[aria-expanded=true]{background:white}
+  .source-link{display:none}
+  nav{position:absolute;top:89%;width:100%;background:white;box-shadow:0 12px 24px #0c34631a;border-radius:18px;align-items:stretch;flex-direction:column;display:none;font-size:16px;padding:10px}
+  .top nav{gap:0}
+  nav.shown{display:flex;animation:rise .2s ease}
+  nav a{padding:12px;justify-content:space-between;width:100%}
+  nav .source-link{display:flex;border:0;padding:12px;font-size:16px}
+  .hero{grid-template-columns:1fr;gap:18px;padding:20px 0 8px}
+  .intro{text-align:center}
+  h1{font-size:clamp(40px,12vw,68px);line-height:1.04}
+  .desc{font-size:clamp(15px,3.4vw,18px);line-height:1.5;margin:1.6em auto 1.25em;max-width:23em}
+  .intro .cta{padding:.85em 1.35em;gap:1.1em;font-size:15px}
+  .model{width:min(71%,282px);margin:auto}
+  .pin{width:37px}
+  .pin::before{inset:-8px;border-width:5px}
+  .pin span{font-size:12px}
+  h2{font-size:clamp(36px,9vw,60px)}
+  .content{padding-block:64px}
+  .handoff{grid-template-columns:1fr;max-width:495px;gap:24px;padding-top:44px}
+  .handoff img{width:min(85%,330px);margin:auto}
+  .handoff li{grid-template-columns:4.5em 1fr;gap:1.9em;font-size:15px}
+  .handoff li div::before,.handoff li:not(:last-child) div::after{left:-.95em}
+  .tour .wrap{width:94%}
+  .demo-bar{padding-bottom:12px}
+  .demo-bar button{font-size:14px;min-height:40px;min-width:40px;gap:5px}
+  .view-switch{gap:0}
+  .view-switch button{padding:0 12px}
+  .demo-controls{gap:5px}
+  .demo-controls .restart{padding:0}
+  .demo-controls .restart span,.device-switch{display:none}
+  .live-window{height:clamp(455px,78svh,700px)}
+  .feature p,details p{font-size:15px}
+  .portal,.teams .wrap,.faq .wrap,.release .wrap{grid-template-columns:1fr;gap:28px}
+  .portal{gap:36px;max-width:480px}
+  .feature{padding:16px 0}
+  .phone{width:min(100%,375px);border-radius:29px}
+  .phone-stage:before{width:100%}
+  .phone-stage>svg{display:none}
+  .teams .wrap{gap:38px}
+  .teams article{max-width:420px}
+  .teams h3{font-size:22px}
+  .teams p{margin-top:.5em}
+  footer .brand{font-size:18px}
+  footer .last-link{font-size:14px}
+}
+@media(max-width:370px){
+  .view-switch button{padding:0 10px}
+  .view-switch svg{display:none}
+  .hero{padding-top:10px}
+  .desc{font-size:14px}
+  footer .brand{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;height:0;width:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="mark" viewBox="0 0 42 42">
+<path fill="currentColor" d="M2 18Q2 15 5 12L17 3Q21 0 25 3L37 12Q40 14.5 40 18V34Q40 40 34 40H8Q2 40 2 34Z"/>
+<path stroke="white" stroke-width="3" d="M7 24h7l4-9 6 16 4-10 2 3h5"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</defs>
+</svg>
+<main>
+<div class="cover" id="home">
+  <header class="wrap top">
+    <a href="#home" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>ShepherdsPulse</a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Navigation" aria-controls="navigation"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#features">Demo</a>
+      <a href="#handoffs">Shift handoffs</a>
+      <a href="#portal">Resident portal</a>
+      <a href="#teams">Teams</a>
+      <a href="#faq">FAQ</a>
+      <a href="#open-source" class="source-link">Open source plans <svg aria-hidden="true"><use href="#code"/></svg></a>
+    </nav>
+    <a href="#open-source" class="source-link"><svg aria-hidden="true"><use href="#code"/></svg>Open source plans</a>
+  </header>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Software for<br><span>shelter teams.<svg class="accent" viewBox="0 0 240 17" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 11Q89 -6 211 5Q240 8 239 12Q237 15 218 13Q120 5 12 17Q-7 18 4 11Z"/></svg></span></h1>
+      <p class="desc">Track intake, beds, meals and casework. Hand off open tasks to the next shift.</p>
+      <a class="cta" href="#features" data-show="shift">Try a shift <svg style="rotate:90deg" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <figure class="model" aria-label="Features by room">
+      <img src="shelter.webp" alt="A miniature shelter with a reception desk and dining room downstairs and three beds upstairs." width="1254" height="1254">
+      <a class="pin" href="#features" style="--x:41%;--y:72%" data-show="residents"><svg aria-hidden="true"><use href="#plus"/></svg><span>Find a resident</span></a>
+      <a class="pin" href="#features" style="--x:75%;--y:69%" data-show="meals"><svg aria-hidden="true"><use href="#plus"/></svg><span>Meal check-in</span></a>
+      <a class="pin" href="#features" style="--x:57%;--y:36%" data-show="beds"><svg aria-hidden="true"><use href="#plus"/></svg><span>Bed board</span></a>
+    </figure>
+  </div>
+</div>
+<section id="features" class="tour" aria-label="Interactive demo">
+  <div id="workspace" class="wrap"><noscript>Enable JavaScript to try ShepherdsPulse.</noscript></div>
+</section>
+<section id="handoffs" class="wrap handoff content" aria-labelledby="handoff-heading">
+  <img src="turnover.webp" alt="A staff member lays out fresh linens on a shelter bed." loading="lazy" width="1024" height="1024">
+  <div>
+    <h2 id="handoff-heading">Shift <span>handoffs</span></h2>
+    <ol>
+      <li><time datetime="14:45">2:45 PM</time><div><h3>Bed S-203 opens</h3><p>Dana releases the bed and assigns cleaning to Sage from the bed board.</p></div></li>
+      <li><time datetime="15:10">3:10 PM</time><div><h3>Fresh linens</h3><p>Sage records the cleaning. Dana checks the bed and marks it ready.</p></div></li>
+      <li><time datetime="16:00">4:00 PM</time><div><h3>Evening intake</h3><p>The next shift sees the open bed and assigns it to a resident on the waiting list.</p></div></li>
+    </ol>
+    <button data-show="beds" data-review aria-haspopup="dialog">Review released beds <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+<section id="portal" class="wrap portal content" aria-labelledby="portal-heading">
+  <div>
+    <h2 id="portal-heading">Resident <span>portal</span></h2>
+    <div class="feature">
+      <button aria-expanded="true" data-view="portal" aria-controls="book">Book or move a visit<svg aria-hidden="true"><use href="#plus"/></svg></button>
+      <p id="book">Laney can pick an opening or ask Dana to move her housing review. The original time stays booked until Dana confirms a new one.</p>
+    </div>
+    <div class="feature">
+      <button aria-expanded="false" data-view="forms" aria-controls="sign">Applications and forms<svg aria-hidden="true"><use href="#plus"/></svg></button>
+      <p id="sign" hidden>Laney can apply for a bus pass, sign her welcome agreement and download a signed copy.</p>
+    </div>
+    <div class="feature">
+      <button aria-expanded="false" data-view="messages" aria-controls="write">Message a caseworker<svg aria-hidden="true"><use href="#plus"/></svg></button>
+      <p id="write" hidden>Laney can message Dana privately, check for replies and see who covers for Dana when she’s away.</p>
+    </div>
+    <button id="open-portal" class="cta">Open resident portal <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="phone-stage">
+    <svg viewBox="0 0 75 80" aria-hidden="true"><path d="M8 41Q14 17 12 6M26 48Q44 24 59 17M39 66Q54 61 70 63"/></svg>
+    <div class="phone" id="portal-phone"></div>
+  </div>
+</section>
+<section id="teams" class="teams content">
+  <div class="wrap">
+    <h2>Staff workspaces</h2>
+    <article>
+      <h3><button data-show="casework" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="casework"></span>Caseworkers <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+      <p>Open a follow-up and save the outcome of the call to the resident’s record.</p>
+    </article>
+    <article>
+      <h3><button data-show="volunteers" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="volunteers"></span>Volunteer coordinators <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+      <p>Post a shift, add a group and see how many places still need filling.</p>
+    </article>
+    <article>
+      <h3><button data-show="reports" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="reports"></span>Program directors <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+      <p>Review occupancy, the waiting list and meal counts. Export the day’s totals as a CSV file.</p>
+    </article>
+  </div>
+</section>
+<section id="faq" class="faq content">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Who is ShepherdsPulse for?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Homeless shelters and rescue missions that coordinate overnight stays, daily services and long-term housing support.</p></details>
+      <details><summary>Are the records in the demo real?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No. The demo uses fictional people and stays. Changes are shared between the staff and resident views in this tab. Reset the demo or reload the page to clear them.</p></details>
+      <details><summary>What can staff hand off?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Staff can reassign rounds, cleaning, medication observations and pending test results. The history shows who collected a sample and who recorded the result.</p></details>
+      <details><summary>Can one team manage several locations?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Staff can switch between the locations they have access to. A supervisor can review capacity across those sites or focus on a single building.</p></details>
+      <details><summary>Can a shelter bring its existing records?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>The migration tools let teams preview an import before applying it. Resident records come first, followed by linked information such as stays and case notes.</p></details>
+      <details><summary>What happens when every bed is full?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Staff can record an anonymous request, the number of people seeking shelter and any alternatives offered. Reports separate the number of requests from the number of people.</p></details>
+    </div>
+  </div>
+</section>
+<section id="open-source" class="release">
+  <div class="wrap"><h2>Open source</h2><p>A public open-source release of ShepherdsPulse is planned. The web application uses React and TypeScript, with a Node.js API and a PostgreSQL database.</p></div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#home" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>ShepherdsPulse</a>
+    <a class="last-link" href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<script>
+const find = selector => document.querySelector(selector)
+const nav = find('nav')
+const toggle = find('.menu-toggle')
+function menu(open){
+  toggle.setAttribute('aria-expanded', String(open))
+  nav.classList.toggle('shown', open)
+}
+toggle.onclick = () => menu(!nav.classList.contains('shown'))
+matchMedia('(max-width:760px)').onchange = () => menu(false)
+document.addEventListener('click', e => {
+  if (!toggle.contains(e.target)) menu(false)
+})
+document.addEventListener('focusin', e => {
+  if (!e.target.closest('header')) menu(false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('shown')){
+    menu(false)
+    toggle.focus()
+  }
+})
+
+</script>
+<script src="playground.js"></script>
+</body>
+</html>
