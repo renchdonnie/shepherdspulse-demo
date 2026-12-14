@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#dcf1fd">
 <title>ShepherdsPulse · Shelter management software</title>
-<meta name="description" content="Explore ShepherdsPulse for homeless shelters and rescue missions. Try a shift, follow a bed handoff and see the resident portal with fictional records.">
+<meta name="description" content="Explore shelter inventory, volunteer scheduling, and the resident and volunteer portals in the ShepherdsPulse interactive demo.">
 <meta property="og:title" content="ShepherdsPulse · Shelter management software">
-<meta property="og:description" content="Try the staff workspace and resident portal with fictional records.">
+<meta property="og:description" content="Try shelter inventory, volunteer scheduling, and both portals with fictional records.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%231549e7' d='M2 18Q2 15 5 12L17 3Q21 0 25 3L37 12Q40 14.5 40 18V34Q40 40 34 40H8Q2 40 2 34Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' d='M7 24h7l4-9 6 16 4-10 2 3h5'/%3E%3C/svg%3E">
 <style>
@@ -27,7 +27,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
 [hidden]{display:none!important}
 .wrap{width:var(--width);margin:auto}
-.cover{background:var(--sky);position:relative;overflow-x:clip}
+.cover{background:var(--sky);position:relative;overflow-x:clip;padding-bottom:25px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,1.65vw,30px) 0;position:relative;z-index:4;line-height:1.3;max-width:1340px}
 .brand{display:inline-flex;align-items:center;gap:.4em;font-size:clamp(21px,1.95vw,35px);letter-spacing:-.046em}
 .brand svg{width:1.52em;height:1.52em;color:var(--blue);stroke-width:0}
@@ -35,12 +35,11 @@ nav{display:flex;align-items:center;gap:clamp(18px,2.5vw,44px);font-weight:670;f
 .source-link{display:flex;gap:.5em;align-items:center;font-weight:700;font-size:clamp(14px,1.1vw,18px);padding:.8em 1.35em;border-radius:40px;border:1.5px solid #0d244963}
 .source-link:hover{background:var(--deep);color:white}
 .menu-toggle,nav .source-link{display:none}
-.hero{width:min(81%,1180px);display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(8px,.7vw,14px) 0 clamp(20px,1.55vw,28px)}
+.hero{width:min(86%,1240px);display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(8px,.7vw,14px) 0 clamp(20px,1.55vw,28px)}
 .intro{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
-h1{font-size:clamp(51px,5.74vw,84px);letter-spacing:-.056em;word-spacing:.025em;line-height:1.04}
+h1{font-size:clamp(42px,6vw,91px);letter-spacing:-.073em;line-height:1.04}
 h1 span{color:var(--blue);position:relative;white-space:nowrap}
-.accent{position:absolute;color:var(--orange);width:46%;height:.16em;right:-.01em;top:1.22em;stroke-width:0;overflow:visible}
-.desc{font-size:clamp(16px,1.35vw,21px);max-width:26em;line-height:1.52;letter-spacing:-.018em;color:var(--body);margin:1.72em 0 1.38em;text-wrap:balance}
+.desc{font-size:clamp(16px,1.55vw,23px);font-weight:620;line-height:1.4;letter-spacing:-.024em;color:var(--body);margin:14px 0 26px}
 .cta{border-radius:100px;background:var(--blue);padding:1em 1.52em;color:white;font-size:clamp(16px,1.18vw,21px);font-weight:700;display:inline-flex;align-items:center;gap:1.45em;box-shadow:0 5px 10px #1743db12;line-height:1.4}
 .cta:hover{color:white;transform:translateY(-3px);background:#103cbe}
 .cta svg{transition:transform .2s}
@@ -57,9 +56,17 @@ h1 span{color:var(--blue);position:relative;white-space:nowrap}
 .pin span{position:absolute;bottom:calc(100% + 14px);background:var(--deep);color:#fff;padding:.62em 1em;border-radius:10px;white-space:nowrap;font-weight:680;opacity:0;transform:translateY(6px);pointer-events:none;transition:transform .2s,opacity .2s;font-size:clamp(13px,1vw,18px)}
 .pin:hover span,.pin:focus-visible span{opacity:1;transform:none}
 .pin:nth-of-type(-n+2) span{bottom:auto;top:calc(100% + 12px)}
+.feature-index{max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #b8d3e8}
+.feature-index a{display:flex;align-items:center;gap:9px;min-height:62px;padding:0 clamp(8px,1.4vw,21px);font-size:clamp(13px,1.18vw,17px);font-weight:750;line-height:1.15}
+.feature-index a+a{border-inline-start:1px solid #b8d3e8}
+.feature-index a svg:first-child{color:var(--blue);width:1.28em;height:1.28em}
+.feature-index a svg:last-child{width:1.03em;height:1.03em;margin-left:auto;transition:transform .2s}
+.feature-index a:is(:hover,:focus-visible){background:#ffffff84;color:var(--blue)}
+.feature-index a:hover svg:last-child{transform:translateX(3px)}
 h2{font-size:clamp(43px,4.7vw,82px);line-height:1.09;letter-spacing:-.047em}
 .content{padding-block:clamp(72px,8.4vw,144px)}
-.tour{background:linear-gradient(var(--sky) 48%,#fff 48%);padding-top:8px}
+.tour{background:linear-gradient(var(--sky) 48%,#fff 48%);padding-top:8px;position:relative}
+.tour-anchor{position:absolute;inset:0 auto auto 0}
 .tour .wrap{max-width:1240px}
 .demo-bar,.view-switch,.demo-controls,.device-switch{display:flex;align-items:center;gap:5px}
 .demo-bar{justify-content:space-between;padding-bottom:17px}
@@ -75,6 +82,7 @@ h2{font-size:clamp(43px,4.7vw,82px);line-height:1.09;letter-spacing:-.047em}
 .demo-controls{gap:12px}
 .demo-controls .restart{padding:0 14px}
 .demo-controls>button:last-child{border:1px solid #0d24494d}
+.demo-data{margin-inline:auto 14px;color:var(--body);font-size:12px;font-weight:700;white-space:nowrap}
 .live-window{height:clamp(570px,min(56vw,78svh),790px);padding:clamp(6px,.7vw,10px);border-radius:clamp(18px,2vw,32px);background:#ffffffa6;box-shadow:inset 0 0 0 1px white,0 26px 76px -23px #0e367737,0 5px 14px -5px #0d244913;margin:auto}
 .live-window.compact{width:min(410px,100%);background:var(--deep);border-radius:34px}
 .demo-surface{width:100%;height:100%;background:white;container:workspace / size;overflow:auto;scrollbar-width:thin;scrollbar-color:#bacbe3 transparent}
@@ -106,35 +114,31 @@ body:has(.enlarged),body:has(.reset-dialog[open]){overflow:hidden}
 .handoff button{display:flex;align-items:center;gap:.65em;color:var(--blue);font-weight:750;min-height:44px}
 .handoff button svg{rotate:-45deg;transition:transform .2s}
 .handoff button:hover svg{transform:translateX(4px)}
-.feature p,details p,.teams p,.release p{max-width:40em;color:var(--body);line-height:1.6;font-size:clamp(16px,1.2vw,21px);letter-spacing:-.012em}
-.portal{display:grid;align-items:center;grid-template-columns:45% 48%;gap:7%;max-width:1220px}
-.portal h2{margin-bottom:.63em}
+.portals{padding-top:clamp(80px,9.4vw,150px);overflow-x:clip}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,80px);max-width:1150px}
+.portal{min-width:0;padding-bottom:8px}
+.portal-head{display:flex;align-items:center;gap:8px 12px;justify-content:space-between;margin-bottom:25px}
+.portal h2{font-size:clamp(28px,4vw,57px)}
 .portal h2 span{color:var(--blue)}
-.feature{border-top:1px solid var(--rule);padding:1.32rem 0}
-.feature:last-of-type{border-bottom:1px solid var(--rule)}
-.feature button,summary{display:flex;justify-content:space-between;width:100%;gap:.7em;text-align:left;align-items:center;font-weight:740;font-size:clamp(19px,1.56vw,30px);letter-spacing:-.03em;cursor:pointer}
-.feature button[aria-expanded=true]{color:var(--blue);cursor:default}
-.feature button svg,summary svg{width:1em;transition:transform .25s}
-.feature button[aria-expanded=true] svg{visibility:hidden}
-details[open] summary svg{transform:rotate(45deg)}
-.feature p,details p,.teams p{margin-top:.64em}
-.phone-stage{display:grid;place-items:center;position:relative;isolation:isolate}
-.phone-stage:before{content:"";position:absolute;width:102%;aspect-ratio:1;border-radius:50%;background:#ffebd8;z-index:-1}
-.phone-stage>svg{pointer-events:none;color:var(--orange);position:absolute;width:12%;height:auto;top:2%;right:1%;stroke-width:6}
-.phone{position:relative;width:min(89%,393px);aspect-ratio:390/770;border:8px solid var(--deep);border-radius:34px;background:#f5f9ff;overflow:hidden;box-shadow:1px 2px 0 3px #4b6180,0 28px 44px -15px #1b2f4754}
+.portal-launch{display:inline-flex;gap:7px;min-height:43px;padding-inline:12px;border:1px solid var(--rule);border-radius:30px;color:var(--blue);font-size:13px;font-weight:750;white-space:nowrap}
+.portal-launch:hover{background:#ecf3ff}
+.portal-launch svg{rotate:-45deg}
+.phone-stage{display:grid;place-items:center;position:relative;isolation:isolate;padding:clamp(12px,2vw,30px);background:#edf5ff;border-radius:clamp(18px,3.5vw,46px);overflow:hidden}
+.phone-stage::before{content:"";position:absolute;width:84%;aspect-ratio:1;border-radius:50%;background:#dceaff;z-index:-1}
+#volunteer-portal .phone-stage{background:#fdf3e9}
+#volunteer-portal .phone-stage::before{background:#f8e6d6}
+.phone{position:relative;width:min(100%,359px);aspect-ratio:390/700;border:7px solid var(--deep);border-radius:32px;background:#f5f9ff;overflow:hidden;box-shadow:0 21px 35px -15px #15284360}
 .phone .demo-surface{border-radius:25px}
-#open-portal{margin-top:2em;font-size:16px;gap:.8em}
-#open-portal svg{rotate:-45deg}
 .teams{background:var(--deep);color:white;overflow:hidden}
-.teams .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,2.7vw,45px);row-gap:clamp(36px,4vw,70px);max-width:1320px}
+.teams .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.2vw,35px);row-gap:clamp(28px,4vw,64px);max-width:1320px}
 .teams h2{grid-column:1/-1}
 .teams h3{font-size:clamp(21px,1.8vw,32px);line-height:1.18;letter-spacing:-.033em}
-.teams p{color:#d1e5fb;max-width:27em}
 .teams button{display:block;width:100%;text-align:left;color:white}
 .teams button span{font-size:16px}
 .teams button span{display:block;overflow:hidden;aspect-ratio:1.5;background:var(--sky);border-radius:22px;margin-bottom:1.6em;padding:8% 0 0 8%}
 .teams article:nth-of-type(2) span{background:#ffe0bd}
 .teams article:nth-of-type(3) span{background:#c2d2ff}
+.teams article:nth-of-type(4) span{background:#b4d0f0}
 .teams [data-preview]{pointer-events:none;position:relative}
 .teams .demo-surface{position:absolute;overflow:hidden;top:11%;left:8%;border-radius:16px;transform:scale(var(--scale,.55));transform-origin:0 0;width:1080px;height:760px;box-shadow:0 4px 28px #0d24491c}
 .teams button:hover{text-decoration:underline;text-underline-offset:.18em}
@@ -142,10 +146,12 @@ details[open] summary svg{transform:rotate(45deg)}
 .faq .wrap,.release .wrap{display:grid;grid-template-columns:40% 60%;align-items:start}
 details{border-top:1px solid var(--rule);padding:1.65em 0}
 details:last-of-type{border-bottom:1px solid var(--rule)}
-summary{list-style:none;font-size:clamp(17px,1.42vw,25px)}
+summary{display:flex;justify-content:space-between;width:100%;gap:.7em;text-align:left;align-items:center;font-weight:740;letter-spacing:-.03em;cursor:pointer;list-style:none;font-size:clamp(17px,1.42vw,25px)}
+summary svg{width:1em;transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg)}
 summary::-webkit-details-marker{display:none}
 summary:hover,details[open] summary{color:var(--blue)}
-details p{animation:rise .25s ease}
+details p{animation:rise .25s ease;margin-top:.64em;max-width:40em;color:var(--body);line-height:1.6;font-size:clamp(16px,1.2vw,21px);letter-spacing:-.012em}
 .release,footer{background:var(--sky)}
 .release{padding-block:clamp(58px,6vw,105px)}
 .release h2{font-size:clamp(36px,4vw,72px);color:var(--blue)}
@@ -169,7 +175,7 @@ footer .last-link svg{rotate:-90deg}
   .hero{width:87%;grid-template-columns:54% 46%}
   .model{width:95%;margin-right:0}
   .teams h3{font-size:20px}
-  .teams p{font-size:15px}
+  .teams .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:930px){
   .top{padding:20px 0}
@@ -181,9 +187,6 @@ footer .last-link svg{rotate:-90deg}
   .cta{padding:.95em 1.4em}
   .model{width:100%}
   .handoff{grid-template-columns:41% 55%;gap:4%}
-  .portal{gap:4%;grid-template-columns:51% 45%}
-  .phone{width:93%}
-  .phone-stage>svg{top:-7%;right:-5%}
   .teams h3{font-size:18px}
   .teams button span{border-radius:16px;margin-bottom:1em}
 }
@@ -204,15 +207,20 @@ footer .last-link svg{rotate:-90deg}
   nav.shown{display:flex;animation:rise .2s ease}
   nav a{padding:12px;justify-content:space-between;width:100%}
   nav .source-link{display:flex;border:0;padding:12px;font-size:16px}
-  .hero{grid-template-columns:1fr;gap:18px;padding:20px 0 8px}
+  .hero{grid-template-columns:1fr;gap:8px;padding:18px 0 10px}
   .intro{text-align:center}
-  h1{font-size:clamp(40px,12vw,68px);line-height:1.04}
-  .desc{font-size:clamp(15px,3.4vw,18px);line-height:1.5;margin:1.6em auto 1.25em;max-width:23em}
+  h1{font-size:clamp(34px,10.8vw,68px);line-height:1.04}
+  .desc{font-size:clamp(15px,3.4vw,18px);margin:9px auto 17px}
   .intro .cta{padding:.85em 1.35em;gap:1.1em;font-size:15px}
-  .model{width:min(71%,282px);margin:auto}
+  .model{width:min(68%,270px);margin:auto}
   .pin{width:37px}
   .pin::before{inset:-8px;border-width:5px}
   .pin span{font-size:12px}
+  .cover{padding-bottom:14px}
+  .feature-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-index a{min-height:45px;padding-inline:7px;gap:6px}
+  .feature-index a:nth-child(3){border-inline-start:0}
+  .feature-index a:nth-child(n+3){border-top:1px solid #b8d3e8}
   h2{font-size:clamp(36px,9vw,60px)}
   .content{padding-block:64px}
   .handoff{grid-template-columns:1fr;max-width:495px;gap:24px;padding-top:44px}
@@ -220,34 +228,33 @@ footer .last-link svg{rotate:-90deg}
   .handoff li{grid-template-columns:4.5em 1fr;gap:1.9em;font-size:15px}
   .handoff li div::before,.handoff li:not(:last-child) div::after{left:-.95em}
   .tour .wrap{width:94%}
-  .demo-bar{padding-bottom:12px}
+  .demo-bar{padding-bottom:10px;flex-wrap:wrap;row-gap:5px}
   .demo-bar button{font-size:14px;min-height:40px;min-width:40px;gap:5px}
   .view-switch{gap:0}
-  .view-switch button{padding:0 12px}
+  .view-switch button{padding:0 8px}
   .demo-controls{gap:5px}
   .demo-controls .restart{padding:0}
   .demo-controls .restart span,.device-switch{display:none}
+  .demo-data{order:1;width:100%;margin:0 6px;font-size:11px}
+  .playground.enlarged .demo-data{display:none}
   .live-window{height:clamp(455px,78svh,700px)}
-  .feature p,details p{font-size:15px}
-  .portal,.teams .wrap,.faq .wrap,.release .wrap{grid-template-columns:1fr;gap:28px}
-  .portal{gap:36px;max-width:480px}
-  .feature{padding:16px 0}
-  .phone{width:min(100%,375px);border-radius:29px}
-  .phone-stage:before{width:100%}
-  .phone-stage>svg{display:none}
-  .teams .wrap{gap:38px}
-  .teams article{max-width:420px}
-  .teams h3{font-size:22px}
-  .teams p{margin-top:.5em}
+  details p{font-size:15px}
+  .portal-grid,.faq .wrap,.release .wrap{grid-template-columns:1fr;gap:28px}
+  .portal-grid{max-width:470px;gap:38px}
+  .portal-head{margin-bottom:14px}
+  .portal h2{font-size:clamp(28px,8vw,42px)}
+  .phone{border-radius:29px}
+  .teams h3{font-size:clamp(15px,3.5vw,22px)}
   footer .brand{font-size:18px}
   footer .last-link{font-size:14px}
 }
 @media(max-width:370px){
-  .view-switch button{padding:0 10px}
-  .view-switch svg{display:none}
   .hero{padding-top:10px}
   .desc{font-size:14px}
   footer .brand{font-size:16px}
+}
+@media(max-width:430px){
+  .view-switch svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -265,6 +272,10 @@ footer .last-link svg{rotate:-90deg}
 <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="stock-icon" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v8l-9 5-9-5Zm0 0 9 5 9-5m-9 5v8M7.5 5.5l9 5"/></symbol>
+<symbol id="schedule-icon" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1"/></symbol>
+<symbol id="resident-icon" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1q0-6 8-6t8 6v1"/></symbol>
+<symbol id="volunteer-icon" viewBox="0 0 24 24"><path d="M20 5a5.6 5.6 0 0 0-8 1 5.6 5.6 0 0 0-8-1c-6 6 3 12 8 16 5-4 14-10 8-16z"/></symbol>
 </defs>
 </svg>
 <main>
@@ -274,9 +285,8 @@ footer .last-link svg{rotate:-90deg}
     <button class="menu-toggle" aria-expanded="false" aria-label="Navigation" aria-controls="navigation"><svg aria-hidden="true"><use href="#menu"/></svg></button>
     <nav id="navigation" aria-label="Main">
       <a href="#features">Demo</a>
+      <a href="#portals">Portals</a>
       <a href="#handoffs">Shift handoffs</a>
-      <a href="#portal">Resident portal</a>
-      <a href="#teams">Teams</a>
       <a href="#faq">FAQ</a>
       <a href="#open-source" class="source-link">Open source plans <svg aria-hidden="true"><use href="#code"/></svg></a>
     </nav>
@@ -284,8 +294,8 @@ footer .last-link svg{rotate:-90deg}
   </header>
   <div class="wrap hero">
     <div class="intro">
-      <h1>Software for<br><span>shelter teams.<svg class="accent" viewBox="0 0 240 17" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 11Q89 -6 211 5Q240 8 239 12Q237 15 218 13Q120 5 12 17Q-7 18 4 11Z"/></svg></span></h1>
-      <p class="desc">Track intake, beds, meals and casework. Hand off open tasks to the next shift.</p>
+      <h1>Shepherds<span>Pulse</span></h1>
+      <p class="desc">Shelter management software</p>
       <a class="cta" href="#features" data-show="shift">Try a shift <svg style="rotate:90deg" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <figure class="model" aria-label="Features by room">
@@ -295,9 +305,39 @@ footer .last-link svg{rotate:-90deg}
       <a class="pin" href="#features" style="--x:57%;--y:36%" data-show="beds"><svg aria-hidden="true"><use href="#plus"/></svg><span>Bed board</span></a>
     </figure>
   </div>
+  <div class="wrap feature-index" role="navigation" aria-label="Try a workflow">
+    <a href="#inventory"><svg aria-hidden="true"><use href="#stock-icon"/></svg>Inventory<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#volunteer-scheduling"><svg aria-hidden="true"><use href="#schedule-icon"/></svg>Volunteer scheduling<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#portal"><svg aria-hidden="true"><use href="#resident-icon"/></svg>Resident portal<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#volunteer-portal"><svg aria-hidden="true"><use href="#volunteer-icon"/></svg>Volunteer portal<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
 </div>
 <section id="features" class="tour" aria-label="Interactive demo">
+  <span id="inventory" class="tour-anchor" aria-hidden="true"></span>
+  <span id="volunteer-scheduling" class="tour-anchor" aria-hidden="true"></span>
   <div id="workspace" class="wrap"><noscript>Enable JavaScript to try ShepherdsPulse.</noscript></div>
+</section>
+<section id="portals" class="portals content" aria-label="Portals">
+  <div class="wrap portal-grid">
+    <section id="portal" class="portal" aria-labelledby="portal-heading">
+      <div class="portal-head">
+        <h2 id="portal-heading">Resident <span>portal</span></h2>
+        <button id="open-portal" class="portal-launch" data-portal="resident" aria-haspopup="dialog" aria-label="Open resident portal">
+          Open <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="phone-stage"><div class="phone" id="portal-phone"></div></div>
+    </section>
+    <section id="volunteer-portal" class="portal" aria-labelledby="volunteer-heading">
+      <div class="portal-head">
+        <h2 id="volunteer-heading">Volunteer <span>portal</span></h2>
+        <button id="open-volunteer" class="portal-launch" data-portal="volunteer" aria-haspopup="dialog" aria-label="Open volunteer portal">
+          Open <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="phone-stage"><div class="phone" id="volunteer-phone"></div></div>
+    </section>
+  </div>
 </section>
 <section id="handoffs" class="wrap handoff content" aria-labelledby="handoff-heading">
   <img src="turnover.webp" alt="A staff member lays out fresh linens on a shelter bed." loading="lazy" width="1024" height="1024">
@@ -311,42 +351,20 @@ footer .last-link svg{rotate:-90deg}
     <button data-show="beds" data-review aria-haspopup="dialog">Review released beds <svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
 </section>
-<section id="portal" class="wrap portal content" aria-labelledby="portal-heading">
-  <div>
-    <h2 id="portal-heading">Resident <span>portal</span></h2>
-    <div class="feature">
-      <button aria-expanded="true" data-view="portal" aria-controls="book">Book or move a visit<svg aria-hidden="true"><use href="#plus"/></svg></button>
-      <p id="book">Laney can pick an opening or ask Dana to move her housing review. The original time stays booked until Dana confirms a new one.</p>
-    </div>
-    <div class="feature">
-      <button aria-expanded="false" data-view="forms" aria-controls="sign">Applications and forms<svg aria-hidden="true"><use href="#plus"/></svg></button>
-      <p id="sign" hidden>Laney can apply for a bus pass, sign her welcome agreement and download a signed copy.</p>
-    </div>
-    <div class="feature">
-      <button aria-expanded="false" data-view="messages" aria-controls="write">Message a caseworker<svg aria-hidden="true"><use href="#plus"/></svg></button>
-      <p id="write" hidden>Laney can message Dana privately, check for replies and see who covers for Dana when she’s away.</p>
-    </div>
-    <button id="open-portal" class="cta">Open resident portal <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-  </div>
-  <div class="phone-stage">
-    <svg viewBox="0 0 75 80" aria-hidden="true"><path d="M8 41Q14 17 12 6M26 48Q44 24 59 17M39 66Q54 61 70 63"/></svg>
-    <div class="phone" id="portal-phone"></div>
-  </div>
-</section>
 <section id="teams" class="teams content">
   <div class="wrap">
     <h2>Staff workspaces</h2>
     <article>
-      <h3><button data-show="casework" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="casework"></span>Caseworkers <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-      <p>Open a follow-up and save the outcome of the call to the resident’s record.</p>
+      <h3><button data-show="inventory" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="inventory"></span>Inventory <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
     </article>
     <article>
-      <h3><button data-show="volunteers" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="volunteers"></span>Volunteer coordinators <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-      <p>Post a shift, add a group and see how many places still need filling.</p>
+      <h3><button data-show="volunteers" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="volunteers"></span>Volunteer scheduling <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
     </article>
     <article>
-      <h3><button data-show="reports" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="reports"></span>Program directors <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-      <p>Review occupancy, the waiting list and meal counts. Export the day’s totals as a CSV file.</p>
+      <h3><button data-show="casework" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="casework"></span>Casework <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+    </article>
+    <article>
+      <h3><button data-show="reports" aria-haspopup="dialog"><span inert aria-hidden="true" data-preview="reports"></span>Reports <svg aria-hidden="true"><use href="#arrow"/></svg></button></h3>
     </article>
   </div>
 </section>
@@ -355,7 +373,7 @@ footer .last-link svg{rotate:-90deg}
     <h2>Questions</h2>
     <div>
       <details><summary>Who is ShepherdsPulse for?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Homeless shelters and rescue missions that coordinate overnight stays, daily services and long-term housing support.</p></details>
-      <details><summary>Are the records in the demo real?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No. The demo uses fictional people and stays. Changes are shared between the staff and resident views in this tab. Reset the demo or reload the page to clear them.</p></details>
+      <details><summary>Are the demo records real?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>The demo uses fictional records. Changes are shared between the staff and portal views in this tab. Reset the demo or reload the page to clear them.</p></details>
       <details><summary>What can staff hand off?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Staff can reassign rounds, cleaning, medication observations and pending test results. The history shows who collected a sample and who recorded the result.</p></details>
       <details><summary>Can one team manage several locations?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Staff can switch between the locations they have access to. A supervisor can review capacity across those sites or focus on a single building.</p></details>
       <details><summary>Can a shelter bring its existing records?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>The migration tools let teams preview an import before applying it. Resident records come first, followed by linked information such as stays and case notes.</p></details>
@@ -397,6 +415,6 @@ document.addEventListener('keydown', e => {
 })
 
 </script>
-<script src="playground.js"></script>
+<script src="playground.js?v=99395291d72d"></script>
 </body>
 </html>
